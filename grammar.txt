@@ -1,0 +1,52 @@
+statements  : NEWLINE* statement (NEWLINE+ statement)* NEWLINE*
+
+statement		: KEYWORD:RETURN expr?
+						: KEYWORD:CONTINUE
+						: KEYWORD:BREAK
+            : KEYWORD:OUT expr
+						: expr
+
+expr        : IDENTIFIER EQ expr
+            : comp-expr ((AND|OR) comp-expr)*
+
+comp-expr   : NOT comp-expr
+            : arith-expr ((EE|NE|LT|GT|LTE|GTE) arith-expr)*
+
+arith-expr  :	term ((PLUS|MINUS) term)*
+
+term        : factor ((MUL|DIV|MOD) factor)*
+
+factor      : (PLUS|MINUS) factor
+            : power
+
+power       : call (POW factor)*
+
+call        : atom ((LPAREN (expr (COMMA expr)*)? RPAREN)| (DOT IDENTIFIER))*
+
+atom        : INT|FLOAT|STRING|IDENTIFIER
+            : KEYWORD:IN expr
+            : LPAREN expr RPAREN
+            : list-expr
+            : if-expr
+            : for-expr
+            : while-expr
+            : func-def
+
+list-expr   : LSQUARE (expr (COMMA expr)*)? RSQUARE
+
+if-expr     : KEYWORD:IF expr block if-expr-b?
+
+if-expr-b   : KEYWORD:ELIF expr block if-expr-b?
+
+if-expr-c   : KEYWORD:ELSE block
+
+for-expr    : KEYWORD:FOR IDENTIFIER EQ expr KEYWORD:TO expr 
+              (KEYWORD:STEP expr)? block
+
+while-expr  : KEYWORD:WHILE expr block
+
+func-def    : KEYWORD:FUN IDENTIFIER
+              LPAREN (IDENTIFIER (COMMA IDENTIFIER)*)? RPAREN
+              EQ expr
+
+block       : LBRACE NEWLINE* statement (NEWLINE+ statement)* NEWLINE* RBRACE

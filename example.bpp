@@ -1,0 +1,10 @@
+fun add(a, b) = a + b
+
+
+x = INPUT_INT()
+y = INPUT_INT()
+
+out add(x, y)
+out x-y
+out x*y
+out x/y
