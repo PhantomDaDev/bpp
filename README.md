@@ -2,7 +2,7 @@
 
 B++ is a small programming language I built mostly out of boredom.
 
-It includes several completely unnecessary features, a few useful ones, and probably some questionable choices.
+It includes several completely unnecessary features, a few useful ones, and some very questionable features
 
 ## Example
 
